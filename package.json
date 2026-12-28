@@ -1,0 +1,16 @@
+{
+  "name": "caustic",
+  "version": "1.0.0",
+  "description": "A geometric optics bench: ray tracing through lenses, prisms, and mirrors with Snell's law, Fresnel splitting, dispersion, and total internal reflection.",
+  "type": "module",
+  "private": true,
+  "engines": {
+    "node": ">=22.6"
+  },
+  "scripts": {
+    "start": "node --no-warnings server.ts",
+    "test": "node --test \"tests/*.test.ts\"",
+    "demo": "./demo.sh"
+  },
+  "license": "MIT"
+}

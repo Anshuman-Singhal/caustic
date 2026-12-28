@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>caustic: a geometric optics bench</title>
+  <link rel="stylesheet" href="/web/style.css">
+</head>
+<body>
+  <header>
+    <div class="title-block">
+      <h1>caustic</h1>
+      <p class="tagline">a geometric optics bench. Real rays, real Snell, real Fresnel splitting.</p>
+    </div>
+    <nav id="presets" aria-label="Preset benches"></nav>
+  </header>
+
+  <main>
+    <section class="bench">
+      <canvas id="bench" width="960" height="600"></canvas>
+      <div class="strip-block">
+        <div class="strip-label">screen intensity profile <span id="strip-note"></span></div>
+        <canvas id="strip" width="960" height="72"></canvas>
+      </div>
+    </section>
+
+    <aside class="panel">
+      <h2 id="scene-title"></h2>
+      <p id="scene-blurb"></p>
+
+      <div class="control">
+        <label for="light-mode">light</label>
+        <select id="light-mode">
+          <option value="white" selected>white (7 wavelengths)</option>
+          <option value="single">single wavelength</option>
+        </select>
+      </div>
+      <div class="control" id="wavelength-row" hidden>
+        <label for="wavelength">wavelength <span id="wavelength-value">532 nm</span></label>
+        <input id="wavelength" type="range" min="405" max="680" step="1" value="532">
+      </div>
+      <div class="control">
+        <label for="angle">beam angle offset <span id="angle-value">0 deg</span></label>
+        <input id="angle" type="range" min="-24" max="24" step="0.5" value="0">
+      </div>
+      <div class="control">
+        <label for="rays">rays <span id="rays-value"></span></label>
+        <input id="rays" type="range" min="3" max="81" step="2" value="25">
+      </div>
+
+      <dl class="stats" id="stats"></dl>
+
+      <div class="actions">
+        <button id="reset" type="button">reset bench</button>
+        <button id="export" type="button">export SVG</button>
+      </div>
+      <p class="hint">Drag any element to move it. Drag a mirror or screen by its end to tilt it. Drag the source to reposition the beam.</p>
+    </aside>
+  </main>
+
+  <footer>
+    <p>Every interface splits each ray into a reflected and a refracted branch weighted by the Fresnel reflectance, so ghost beams, total internal reflection, and the droplet rainbow all fall out of the same code path. Energy is booked exactly: screen + escaped + absorbed + truncated = emitted.</p>
+  </footer>
+
+  <script type="module" src="/web/app.js"></script>
+</body>
+</html>
