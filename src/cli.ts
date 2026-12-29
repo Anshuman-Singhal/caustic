@@ -44,10 +44,20 @@ function parseFlags(args: string[]): { options: TraceOptions; out?: string } {
       options.light = nm;
       i++;
     } else if (flag === "--angle" && value) {
-      options.angleOffsetDeg = Number(value);
+      const deg = Number(value);
+      if (!Number.isFinite(deg)) {
+        console.error(`--angle must be a number of degrees, got ${value}`);
+        process.exit(2);
+      }
+      options.angleOffsetDeg = deg;
       i++;
     } else if (flag === "--rays" && value) {
-      options.rayCount = Math.max(1, Math.floor(Number(value)));
+      const rays = Number(value);
+      if (!Number.isInteger(rays) || rays < 1) {
+        console.error(`--rays must be a positive integer, got ${value}`);
+        process.exit(2);
+      }
+      options.rayCount = rays;
       i++;
     } else if (flag === "--out" && value) {
       out = value;
